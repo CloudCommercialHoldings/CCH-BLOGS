@@ -1,0 +1,42 @@
+<script>
+  (() => {
+    const root = document.querySelector('.cch');
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    root.classList.add('cch-motion');
+
+    const revealItems = root.querySelectorAll(
+      '.cch-hero, .cch-proof, .cch-sub, .cch-card, .cch-row, .cch-steps li, .cch-challenges li, .cch-faqs details, .cch-cta'
+    );
+
+    revealItems.forEach((item, index) => {
+      item.classList.add('cch-reveal');
+      item.style.setProperty('--reveal-delay', `${(index % 5) * 55}ms`);
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -32px' }
+      );
+
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('is-visible'));
+    }
+
+    root.querySelectorAll('.cch-card, .cch-row').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const box = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${event.clientX - box.left}px`);
+        card.style.setProperty('--mouse-y', `${event.clientY - box.top}px`);
+      });
+    });
+  })();
+</script>

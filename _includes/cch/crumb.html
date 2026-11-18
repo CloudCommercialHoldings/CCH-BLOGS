@@ -1,0 +1,16 @@
+<nav class="cch-crumb" aria-label="Breadcrumb">
+  <a href="{{ '/' | relative_url }}">Home</a>
+  {% assign trail = page.url | split: '/' %}
+  {% assign built = '' %}
+  {% for part in trail %}
+    {% if part != '' %}
+      {% assign built = built | append: '/' | append: part %}
+      {% unless forloop.last %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ built | append: '/' | relative_url }}">{{ part | replace: '-', ' ' }}</a>
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+  <span aria-hidden="true">/</span>
+  <span>{{ page.title }}</span>
+</nav>

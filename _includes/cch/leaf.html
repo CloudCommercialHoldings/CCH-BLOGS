@@ -1,0 +1,41 @@
+{% assign practice = nil %}
+{% for item in site.data.cch.practices %}
+  {% if item.id == page.practice_id %}
+    {% assign practice = item %}
+  {% endif %}
+{% endfor %}
+
+{% assign capability = nil %}
+{% for cap in practice.capabilities %}
+  {% if cap.id == page.capability_id %}
+    {% assign capability = cap %}
+  {% endif %}
+{% endfor %}
+
+<header class="cch-hero">
+  <p class="cch-eyebrow">{{ practice.title }}</p>
+  <h1>{{ capability.title }}</h1>
+  <p>{{ capability.summary }}</p>
+</header>
+
+<ul class="cch-points">
+  {% for point in capability.bullets %}
+    <li>{{ point }}</li>
+  {% endfor %}
+</ul>
+
+<h2 class="cch-sub">Also in {{ practice.title }}</h2>
+<ul class="cch-links">
+  {% for cap in practice.capabilities %}
+    {% unless cap.id == capability.id %}
+      <li>
+        <a href="{{ '/solutions/' | append: practice.id | append: '/' | append: cap.id | append: '/' | relative_url }}">{{ cap.title }}</a>
+      </li>
+    {% endunless %}
+  {% endfor %}
+  <li>
+    <a href="{{ '/solutions/' | append: practice.id | append: '/' | relative_url }}">All {{ practice.title }}</a>
+  </li>
+</ul>
+
+{% include cch/cta.html %}

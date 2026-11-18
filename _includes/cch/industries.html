@@ -1,0 +1,17 @@
+<header class="cch-hero">
+  <p class="cch-eyebrow">Industries</p>
+  <h1>Sectors we already work in.</h1>
+  <p>{{ site.data.cch.industries.intro }}</p>
+</header>
+
+<div class="cch-grid">
+  {% for item in site.data.cch.industries.items %}
+    <article class="cch-card">
+      <span class="cch-card-index" aria-hidden="true">0{{ forloop.index }}</span>
+      <h2>{{ item.title }}</h2>
+      <p>{{ item.text }}</p>
+    </article>
+  {% endfor %}
+</div>
+
+{% include cch/cta.html %}

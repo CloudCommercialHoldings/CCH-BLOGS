@@ -1,0 +1,40 @@
+<header class="cch-hero">
+  <p class="cch-eyebrow">Solutions</p>
+  <h1>Four practices. Pick the one that matches the pain.</h1>
+  <p>Cybersecurity, cloud, AI and machine learning, and software. Each practice page lists the capabilities under it. Services are the work that continues after delivery.</p>
+</header>
+
+<div class="cch-grid">
+  {% for practice in site.data.cch.practices %}
+    <a class="cch-card" href="{{ '/solutions/' | append: practice.id | append: '/' | relative_url }}">
+      <span class="cch-card-icon" aria-hidden="true">
+        {% case practice.id %}
+          {% when 'cybersecurity' %}<i class="fas fa-shield-halved"></i>
+          {% when 'cloud' %}<i class="fas fa-cloud"></i>
+          {% when 'ai' %}<i class="fas fa-brain"></i>
+          {% when 'software' %}<i class="fas fa-code"></i>
+        {% endcase %}
+      </span>
+      <h2>{{ practice.title }}</h2>
+      <p>{{ practice.summary }}</p>
+      <ul>
+        {% for cap in practice.capabilities %}
+          <li>{{ cap.title }}</li>
+        {% endfor %}
+      </ul>
+    </a>
+  {% endfor %}
+</div>
+
+<h2 class="cch-sub">Where to start</h2>
+<div class="cch-stack">
+  {% for item in site.data.cch.router %}
+    <a class="cch-row" href="{{ item.url | relative_url }}">
+      <strong>{{ item.pain }}</strong>
+      <span>{{ item.text }}</span>
+      <em>{{ item.label }}</em>
+    </a>
+  {% endfor %}
+</div>
+
+{% include cch/cta.html %}

@@ -1,0 +1,20 @@
+{% assign service = nil %}
+{% for item in site.data.cch.services %}
+  {% if item.id == page.service_id %}
+    {% assign service = item %}
+  {% endif %}
+{% endfor %}
+
+<header class="cch-hero">
+  <p class="cch-eyebrow">Services</p>
+  <h1>{{ service.title }}</h1>
+  <p>{{ service.lede }}</p>
+</header>
+
+<ul class="cch-points">
+  {% for point in service.points %}
+    <li>{{ point }}</li>
+  {% endfor %}
+</ul>
+
+{% include cch/cta.html %}

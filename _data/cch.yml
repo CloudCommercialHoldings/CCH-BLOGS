@@ -1,0 +1,446 @@
+nav:
+  - title: Home
+    url: /
+    icon: fa-fw fas fa-home
+  - title: Solutions
+    url: /solutions/
+    icon: fa-fw fas fa-layer-group
+  - title: Services
+    url: /services/
+    icon: fa-fw fas fa-headset
+  - title: Training
+    url: /Courses/
+    icon: fa-fw fas fa-graduation-cap
+  - title: Industries
+    url: /industries/
+    icon: fa-fw fas fa-building
+  - title: Case Studies
+    url: /case-studies/
+    icon: fa-fw fas fa-briefcase
+  - title: Blog
+    url: /archives/
+    icon: fa-fw fas fa-archive
+  - title: FAQs
+    url: /faqs/
+    icon: fa-fw fas fa-question-circle
+  - title: About
+    url: /about/
+    icon: fa-fw fas fa-info-circle
+  - title: Contact
+    url: /inquiries/
+    icon: fa-fw fas fa-calendar-alt
+
+footer:
+  - title: Solutions
+    links:
+      - title: All solutions
+        url: /solutions/
+      - title: Cybersecurity
+        url: /solutions/cybersecurity/
+      - title: Cloud
+        url: /solutions/cloud/
+      - title: AI & Machine Learning
+        url: /solutions/ai/
+      - title: Software
+        url: /solutions/software/
+  - title: Services
+    links:
+      - title: All services
+        url: /services/
+      - title: AI & Machine Learning
+        url: /services/ai-and-machine-learning/
+      - title: Cybersecurity
+        url: /services/cybersecurity-program-management/
+      - title: Cloud
+        url: /services/cloud/
+      - title: Web development
+        url: /services/web-development/
+      - title: Security as a Service
+        url: /services/security-as-a-service/
+      - title: Ongoing support
+        url: /services/ongoing-support/
+      - title: Training
+        url: /Courses/
+  - title: Company
+    links:
+      - title: Case studies
+        url: /case-studies/
+      - title: Industries
+        url: /industries/
+      - title: Blog
+        url: /archives/
+      - title: FAQs
+        url: /faqs/
+      - title: About
+        url: /about/
+      - title: Certifications
+        url: /certifications/
+      - title: Contact
+        url: /inquiries/
+
+proof:
+  - value: 100k+
+    label: Lines of code written
+  - value: 20+
+    label: Professional certifications
+  - value: 40+
+    label: Cloud architectures designed
+  - value: 5
+    label: Open source tools contributed
+
+hero:
+  eyebrow: Security as a Service · Upper Marlboro, MD
+  title: Cloud, security, and software. From the assessment to the handoff.
+  lede: Cloud Commercial Holdings is a consulting practice. We assess, design, and build, then stay until your team can run what we delivered.
+  primary: Talk to us
+  primary_url: /inquiries/
+  secondary: See the work
+  secondary_url: /case-studies/
+
+pains:
+  - title: The migration never got a plan
+    text: Legacy systems are still waiting on an order of work, an owner, and a decision about what actually moves.
+  - title: The security program is a document
+    text: Requirements are written down. Logging, identity, and the architecture were never made into one system.
+  - title: The logs do not help
+    text: Events are collected somewhere. During an incident, nobody can get from an alert to the system that matters.
+  - title: People are still the integration
+    text: Data moves between systems by hand. Mapping and automation were never treated as the job.
+  - title: Launch was the end of the plan
+    text: A site or app shipped, and nobody was assigned to keep it running.
+
+process:
+  - title: Discovery
+    text: Map what you run, what hurts, and who owns it.
+  - title: Assessment
+    text: Name the gaps and the order to fix them.
+  - title: Design
+    text: Write the target architecture, the controls, and the plan.
+  - title: Build
+    text: Deliver against that plan in working increments.
+  - title: Validate
+    text: You test it before anyone calls it done.
+  - title: Support
+    text: The engagement does not end at launch.
+
+router:
+  - pain: The estate is still on old systems
+    text: Start with cloud. Architecture first, then what moves, then the automation that keeps it there.
+    url: /solutions/cloud/
+    label: Cloud
+  - pain: An audit or a control gap is the reason you called
+    text: Start with cybersecurity. Assess the risk, then the logging, then the Zero Trust design.
+    url: /solutions/cybersecurity/
+    label: Cybersecurity
+  - pain: The data does not line up
+    text: Start with AI and machine learning. Anomaly detection and data mapping before another dashboard.
+    url: /solutions/ai/
+    label: AI & Machine Learning
+  - pain: You need something built
+    text: Start with software. A site, a web app, or a mobile app, with support named up front.
+    url: /solutions/software/
+    label: Software
+  - pain: You need it looked after
+    text: Start with services. A retained security program, or support after the build.
+    url: /services/
+    label: Services
+
+practices:
+  - id: cybersecurity
+    title: Cybersecurity
+    summary: Risk assessments, logging, and Zero Trust design for government and commercial systems.
+    lede: Risk, logging, and architecture treated as one program instead of three vendors.
+    argument: A security program that lives in a binder does not survive an incident. The work is to connect the assessment, the events you can actually use, and a Zero Trust design your team can operate.
+    challenges:
+      - title: Controls written, not running
+        text: Policies exist. The identity, device, and network controls they describe were never built.
+      - title: Logs without a path
+        text: Data is collected. There is no path from an alert to the system, the owner, and the next action.
+      - title: Tools bought before the assessment
+        text: The stack was purchased to satisfy a requirement. Nobody mapped it to the risks that matter.
+    decision:
+      title: Assess, design, or operate
+      columns:
+        - Assess
+        - Design
+        - Operate
+      rows:
+        - criteria: You are here
+          cells:
+            - You cannot say which systems and data matter
+            - You know the gaps and need a target architecture
+            - The design exists and nobody owns it week to week
+        - criteria: What you get
+          cells:
+            - A risk assessment and a fix order
+            - Zero Trust design tied to that assessment
+            - Security as a Service, on a cadence
+        - criteria: Start
+          cells:
+            - Risk assessment
+            - Zero Trust design
+            - Security as a Service
+    capabilities:
+      - id: risk-assessment
+        title: Risk Assessment
+        summary: Map the systems, the data, and the control gaps before anyone buys another tool.
+        bullets:
+          - Inventory what is in scope and who owns it
+          - Tie findings to the requirement set you actually have to meet
+          - Leave with an order of work, not a catalog of findings
+      - id: logging
+        title: Logging and Monitoring
+        summary: Put the events you would use during an incident where someone can act on them.
+        bullets:
+          - Decide which events matter before adding sources
+          - Connect alerts to an owner and a next step
+          - Keep the monitoring design inside the same program as the assessment
+      - id: zero-trust
+        title: Zero Trust Design
+        summary: Identity, device, and network controls that assume the perimeter is already gone.
+        bullets:
+          - Design from identity and the data, not from a new firewall
+          - Match controls to the gaps the assessment named
+          - Hand off a design your team can run
+
+  - id: cloud
+    title: Cloud
+    summary: Architecture, migration, and automation on AWS and Azure.
+    lede: Get the estate onto a cloud platform with an architecture and a way to keep it from drifting.
+    argument: Moving systems without an architecture just relocates the mess. The useful sequence is the target, the move, then the automation that makes the next change boring.
+    challenges:
+      - title: No migration order
+        text: Everything is "in scope." Nothing has an owner, a dependency, or a reason to go first.
+      - title: The target is a screenshot
+        text: Accounts, networks, and identity were never drawn as a system the team can extend.
+      - title: Delivery depends on memory
+        text: The environment was built by hand. The next person cannot rebuild it.
+    decision:
+      title: Move, or rebuild
+      columns:
+        - Move
+        - Rebuild
+      rows:
+        - criteria: Choose it when
+          cells:
+            - The system works and the deadline is the contract, not the design
+            - The system is the one you cannot afford to operate the old way
+        - criteria: What changes
+          cells:
+            - Platform and landing zone. The application stays recognizable
+            - Architecture, automation, and how it is deployed
+        - criteria: What we will not do
+          cells:
+            - Call a copy a modernization
+            - Rewrite a stable system because the platform is new
+    capabilities:
+      - id: architecture
+        title: Architecture
+        summary: A target for accounts, network, identity, and how changes get deployed.
+        bullets:
+          - Draw the landing zone before moving a workload
+          - Identity and network are part of the design, not a follow-up
+          - The diagram is something the team can change later
+      - id: migration
+        title: Migration
+        summary: An order of work for legacy systems, with dependencies and a first wave.
+        bullets:
+          - Separate what must move from what should be retired
+          - Sequence waves so the business can still operate
+          - The founder's delivery record includes a migration of more than 100 legacy systems while at Booz Allen Hamilton, with a Zero Trust architecture
+      - id: automation
+        title: Automation
+        summary: Environments defined in code so delivery does not live in one person's head.
+        bullets:
+          - AWS CloudFormation and Pulumi, used on real delivery work at Amazon Web Services
+          - Repeatable accounts and environments
+          - A path the next engineer can run without a tour
+
+  - id: ai
+    title: AI & Machine Learning
+    summary: Anomaly detection, data mapping, and automation that remove handoffs.
+    lede: Use machine learning where the data is already trying to tell you something, and automation where a person is still the interface.
+    argument: Most of this work is not a model. It is getting the data to mean the same thing in both systems, then deciding what a person should stop doing by hand.
+    challenges:
+      - title: Anomalies found too late
+        text: The signal is in the data. Nobody is watching it until the incident or the report.
+      - title: Fields that do not match
+        text: Two systems describe the same record differently, so every transfer needs a person.
+      - title: Automation with no owner
+        text: A flow was built once. When it breaks, the original task comes back to the team.
+    capabilities:
+      - id: anomaly-detection
+        title: Anomaly Detection
+        summary: Find the records and events that do not fit, and route them to someone who can act.
+        bullets:
+          - Start from the decision the model is supposed to change
+          - Define what "normal" is in your data before tuning anything
+          - Hand off the alert with the context required to use it
+      - id: data-mapping
+        title: Intelligent Data Mapping
+        summary: Make the same fact mean the same thing on both sides of a transfer.
+        bullets:
+          - Map fields, owners, and the exceptions
+          - Treat the exceptions as part of the design
+          - Leave the mapping where the next person can read it
+      - id: automation
+        title: Process Automation
+        summary: Take a repeated handoff out of someone's week, including Power Automate where that is the tool you already have.
+        bullets:
+          - Pick the handoff with a real volume, not the interesting one
+          - Name the owner of the flow after it ships
+          - Keep a person on the step that needs a judgment
+
+  - id: software
+    title: Software
+    summary: Websites, web applications, and mobile apps, built so someone can maintain them.
+    lede: Custom software for the workflow you actually have, with support named before the build starts.
+    argument: The build is the easy part to buy. The failure is an application nobody can change six months later. We scope the support with the build.
+    challenges:
+      - title: The site is the brochure and the system
+        text: Marketing pages and the tool the business runs on got built as the same pile of templates.
+      - title: The app copies a spreadsheet
+        text: The workflow was never written down, so the software froze the workaround.
+      - title: Mobile was a resize
+        text: The field workflow needed its own path. It got a narrower desktop screen.
+    capabilities:
+      - id: websites
+        title: Custom Websites
+        summary: A site with a job. Information, inquiry, or an operation your team repeats.
+        bullets:
+          - Decide what the site has to do before choosing a stack
+          - Keep content editable by the people who own it
+          - Ship with a named way to get support
+      - id: web-apps
+        title: Web Applications
+        summary: The internal or client-facing tool that replaces the spreadsheet and the inbox.
+        bullets:
+          - Write the workflow down before building screens
+          - Role, data, and the unhappy path are in scope
+          - The team that will run it can change it
+      - id: mobile
+        title: Mobile Applications
+        summary: A mobile path for work that does not happen at a desk.
+        bullets:
+          - Design the field task, not a shrunk website
+          - Offline and flaky networks are part of the spec when the work requires them
+          - The same support model as the web app
+
+services:
+  - id: ai-and-machine-learning
+    title: AI Powered Solutions & Machine Learning
+    summary: Anomaly detection, data mapping, and automation that take repeated handoffs off the team.
+    lede: Use the data you already have, then automate the transfer a person is still doing by hand.
+    points:
+      - Anomaly detection
+      - Intelligent data mapping and transformation
+      - Power Automate
+  - id: cybersecurity-program-management
+    title: Cybersecurity Program Management
+    summary: Risk assessment, logging, and Zero Trust design treated as one program.
+    lede: A security program that connects the assessment, the events you can use, and the design your team can run.
+    points:
+      - Risk assessment
+      - Logging and monitoring
+      - Zero Trust solution design
+  - id: cloud
+    title: Cloud
+    summary: Architecture, migration, and automation on AWS and Azure.
+    lede: Draw the target, move what should move, then put the environment in code.
+    points:
+      - Architecture
+      - Migration
+      - Automation with CloudFormation and Pulumi
+  - id: web-development
+    title: Web Development Consulting
+    summary: Sites, web apps, and mobile apps, with support named before the build starts.
+    lede: Custom software for the workflow you have, built so someone can still change it later.
+    points:
+      - Custom website development
+      - Web application development
+      - Mobile application development
+      - Ongoing support
+  - id: security-as-a-service
+    title: Security as a Service
+    summary: A retained security program. Assessment, monitoring guidance, and design, on a cadence you can plan.
+    lede: For teams that need the program run, not another one-time report.
+    points:
+      - A named scope across risk, logging, and design
+      - A review cadence instead of a project that ends
+      - Work that stays with the people who assessed the environment
+  - id: ongoing-support
+    title: Ongoing Support
+    summary: Keep the sites and applications we ship running after launch.
+    lede: Support is scoped with the build. It is not a leftover conversation.
+    points:
+      - Fixes and small changes after go-live
+      - A person who already knows how the system was built
+      - A reason to call before the workaround becomes the system
+
+industries:
+  intro: These are the sectors named in our work. Defense, civilian government, healthcare and life sciences, retail, critical infrastructure, and supply chain. The list is the record, not a gate.
+  items:
+    - title: Defense
+      text: Cloud migration and Zero Trust work where the control set is not optional.
+    - title: Civilian
+      text: Government systems that need an owner, a landing zone, and a support plan.
+    - title: Healthcare & Life Science
+      text: Systems where the data, the access, and the audit trail have to stay aligned.
+    - title: Retail
+      text: Operations software and the integrations people are still doing by hand.
+    - title: Critical Infrastructure
+      text: Monitoring and architecture for environments that cannot treat security as a phase.
+    - title: Supply Chain
+      text: Data mapping and workflow software across parties that do not share a system.
+
+cases:
+  - id: legacy-migration
+    title: More than 100 legacy systems, with Zero Trust
+    context: Led while at Booz Allen Hamilton
+    metric: 100+ systems
+    summary: A cloud migration of more than 100 legacy systems, with a Zero Trust architecture rather than a copy of the old controls.
+    problem: A large estate of legacy systems had to move. Moving them without changing how access worked would have preserved the risk.
+    approach: Led the migration and put a Zero Trust security architecture in place as part of the move.
+    result: The estate moved, and access was redesigned with the migration instead of left for a later project.
+    tags:
+      - Cloud
+      - Zero Trust
+      - Migration
+  - id: delivery-automation
+    title: Automation for cloud service delivery
+    context: Built while at Amazon Web Services
+    metric: CloudFormation · Pulumi
+    summary: Automation so delivery did not depend on a checklist one person remembered.
+    problem: Service delivery was slower and less repeatable than the platform it was standing up.
+    approach: Built automation with AWS CloudFormation and Pulumi to speed up and standardize how services were delivered.
+    result: The delivery path could be run again. It did not require the original author in the room.
+    tags:
+      - AWS
+      - Automation
+      - Infrastructure as code
+  - id: security-program
+    title: How a security engagement is structured
+    context: CCH engagement shape, not a client logo
+    metric: Assess · Log · Design
+    summary: Risk assessment, logging and monitoring, and Zero Trust design delivered as one sequence.
+    problem: Teams buy a report, a logging tool, and a reference architecture from three places. None of them matches the others.
+    approach: One program. Assess what matters, decide which events have to be usable, then design Zero Trust against those gaps.
+    result: You can point from a finding to a control, and from a control to the log that shows it is working.
+    tags:
+      - Risk
+      - Logging
+      - Zero Trust
+
+faqs:
+  - q: Where are you based?
+    a: Upper Marlboro, Maryland. The practice works with U.S. government and commercial teams, including defense, civilian, healthcare and life sciences, retail, critical infrastructure, and supply chain.
+  - q: What do you sell?
+    a: Consulting across cybersecurity, cloud, AI and machine learning, and software. Security as a Service and ongoing support are the retained options. Training is listed separately and includes AWS, Azure, CompTIA CASP+, and interview coaching.
+  - q: Is this only a security shop?
+    a: Security is the through-line. Cloud, software, data mapping, and training sit next to it. If the job is a website with no security content, that is still in scope. If the job is a platform we do not practice, we should say so on the first call.
+  - q: How does an engagement start?
+    a: A discovery conversation. Use the contact page to schedule one. You should leave it knowing whether the next step is an assessment, a fixed build, or training.
+  - q: Who does the work?
+    a: Jeff Kessie, founder. He previously led a cloud migration of more than 100 legacy systems at Booz Allen Hamilton and built delivery automation at Amazon Web Services. He holds Department of Defense IAT Level III certifications and a B.S. in Information Technology from George Mason University.
+  - q: Where are the courses?
+    a: Under Training. Each course lists the duration, the price, and what it prepares you to do.

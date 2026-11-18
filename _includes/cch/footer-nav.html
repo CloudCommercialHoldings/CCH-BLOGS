@@ -1,0 +1,12 @@
+<nav class="cch-footer" aria-label="Footer">
+  {% for group in site.data.cch.footer %}
+    <section>
+      <h2>{{ group.title }}</h2>
+      <ul>
+        {% for link in group.links %}
+          <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</nav>

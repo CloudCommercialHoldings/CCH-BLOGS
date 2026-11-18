@@ -1,0 +1,15 @@
+<header class="cch-hero">
+  <p class="cch-eyebrow">FAQs</p>
+  <h1>Before you book the call.</h1>
+</header>
+
+<div class="cch-faqs">
+  {% for item in site.data.cch.faqs %}
+    <details>
+      <summary>{{ item.q }}</summary>
+      <p>{{ item.a }}</p>
+    </details>
+  {% endfor %}
+</div>
+
+{% include cch/cta.html %}

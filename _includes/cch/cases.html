@@ -1,0 +1,17 @@
+<header class="cch-hero">
+  <p class="cch-eyebrow">Case studies</p>
+  <h1>What has actually been delivered.</h1>
+  <p>The first two are the founder's delivery record, at Booz Allen Hamilton and Amazon Web Services. The third is how a CCH security engagement is structured. These are not invented client logos.</p>
+</header>
+
+<div class="cch-stack">
+  {% for item in site.data.cch.cases %}
+    <a class="cch-row" href="{{ '/case-studies/' | append: item.id | append: '/' | relative_url }}">
+      <strong>{{ item.title }}</strong>
+      <span>{{ item.summary }}</span>
+      <em>{{ item.metric }}</em>
+    </a>
+  {% endfor %}
+</div>
+
+{% include cch/cta.html %}

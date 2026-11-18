@@ -1,0 +1,26 @@
+<article class="cch">
+{% include cch/crumb.html %}
+
+{% case page.view %}
+  {% when 'solutions' %}
+    {% include cch/solutions.html %}
+  {% when 'services' %}
+    {% include cch/services.html %}
+  {% when 'service' %}
+    {% include cch/service.html %}
+  {% when 'hub' %}
+    {% include cch/practice.html %}
+  {% when 'leaf' %}
+    {% include cch/leaf.html %}
+  {% when 'industries' %}
+    {% include cch/industries.html %}
+  {% when 'faqs' %}
+    {% include cch/faqs.html %}
+  {% when 'cases' %}
+    {% include cch/cases.html %}
+  {% when 'case' %}
+    {% include cch/case.html %}
+{% endcase %}
+</article>
+
+{% include cch/effects.html %}

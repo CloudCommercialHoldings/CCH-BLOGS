@@ -1,0 +1,64 @@
+{% assign practice = nil %}
+{% for item in site.data.cch.practices %}
+  {% if item.id == page.practice_id %}
+    {% assign practice = item %}
+  {% endif %}
+{% endfor %}
+
+<header class="cch-hero">
+  <p class="cch-eyebrow">Solutions</p>
+  <h1>{{ practice.title }}</h1>
+  <p>{{ practice.lede }}</p>
+</header>
+
+<p class="cch-argument">{{ practice.argument }}</p>
+
+<h2 class="cch-sub">Where this practice starts</h2>
+<ol class="cch-challenges">
+  {% for item in practice.challenges %}
+    <li>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.text }}</p>
+    </li>
+  {% endfor %}
+</ol>
+
+<h2 class="cch-sub">Capabilities</h2>
+<div class="cch-stack">
+  {% for cap in practice.capabilities %}
+    <a class="cch-row" href="{{ '/solutions/' | append: practice.id | append: '/' | append: cap.id | append: '/' | relative_url }}">
+      <strong>{{ cap.title }}</strong>
+      <span>{{ cap.summary }}</span>
+    </a>
+  {% endfor %}
+</div>
+
+{% if practice.decision %}
+  <h2 class="cch-sub">{{ practice.decision.title }}</h2>
+  <div class="cch-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          {% for col in practice.decision.columns %}
+            <th>{{ col }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in practice.decision.rows %}
+          <tr>
+            <th>{{ row.criteria }}</th>
+            {% for cell in row.cells %}
+              <td>{{ cell }}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+
+<h2 class="cch-sub">How an engagement runs</h2>
+{% include cch/process.html %}
+{% include cch/cta.html %}

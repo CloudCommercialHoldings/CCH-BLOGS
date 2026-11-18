@@ -1,0 +1,21 @@
+<header class="cch-hero">
+  <p class="cch-eyebrow">Services</p>
+  <h1>The work we do.</h1>
+  <p>AI and machine learning, cybersecurity, cloud, web development, a retained security program, and support after launch.</p>
+</header>
+
+<div class="cch-grid">
+  {% for service in site.data.cch.services %}
+    <a class="cch-card" href="{{ '/services/' | append: service.id | append: '/' | relative_url }}">
+      <h2>{{ service.title }}</h2>
+      <p>{{ service.summary }}</p>
+      <ul>
+        {% for point in service.points %}
+          <li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+    </a>
+  {% endfor %}
+</div>
+
+{% include cch/cta.html %}

@@ -1,0 +1,31 @@
+{% assign item = nil %}
+{% for entry in site.data.cch.cases %}
+  {% if entry.id == page.case_id %}
+    {% assign item = entry %}
+  {% endif %}
+{% endfor %}
+
+<header class="cch-hero">
+  <p class="cch-eyebrow">{{ item.context }}</p>
+  <h1>{{ item.title }}</h1>
+  <p class="cch-metric">{{ item.metric }}</p>
+  <p>{{ item.summary }}</p>
+</header>
+
+<section class="cch-case">
+  <h2>Problem</h2>
+  <p>{{ item.problem }}</p>
+  <h2>Approach</h2>
+  <p>{{ item.approach }}</p>
+  <h2>Result</h2>
+  <p>{{ item.result }}</p>
+</section>
+
+<ul class="cch-tags">
+  {% for tag in item.tags %}
+    <li>{{ tag }}</li>
+  {% endfor %}
+</ul>
+
+<p><a href="{{ '/case-studies/' | relative_url }}">All case studies</a></p>
+{% include cch/cta.html %}
