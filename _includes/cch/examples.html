@@ -1,0 +1,8 @@
+{% if include.examples %}
+  {% for example in include.examples %}
+    <figure class="cch-code">
+      <figcaption>{{ example.label }}</figcaption>
+      <pre><code>{{ example.code | escape }}</code></pre>
+    </figure>
+  {% endfor %}
+{% endif %}

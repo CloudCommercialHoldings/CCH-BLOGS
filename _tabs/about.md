@@ -5,17 +5,22 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-Welcome to Cloud Commercial Holdings Blog Page! 
+<div class="cloud-content-page about-page">
+  <header class="cloud-content-hero">
+    <p class="cloud-content-eyebrow">About CCH</p>
+    <h1>Technology built with clarity.</h1>
+    <p>We are a collective of developers, architects, technical writers, and technology specialists based in Upper Marlboro, Maryland.</p>
+  </header>
 
-We write about:
-- 👨🏾‍💻 Web development
-- ✍️ Machine Learning
-- 🤖 Artifical Intelligence
-- ☁️ Cloud Development
-
-## Author
-
-A premier collective of developers, technical writers, and technology specialists based in Upper Marlboro, MD, providing sophisticated, in-depth technical blogs and expert analysis. We specialize in developing useful applications, producing authoritative technical content, and architecting resilient systems, sharing the methodologies that ensure clean, maintainable code.
+  <section class="about-intro">
+    <p class="about-lede">We develop useful applications, publish authoritative technical guidance, and architect resilient systems across cloud, security, artificial intelligence, and modern web development.</p>
+    <ul class="about-focus-list" aria-label="Areas of focus">
+      <li><i class="fas fa-code" aria-hidden="true"></i><span>Web development</span></li>
+      <li><i class="fas fa-brain" aria-hidden="true"></i><span>Machine learning</span></li>
+      <li><i class="fas fa-robot" aria-hidden="true"></i><span>Artificial intelligence</span></li>
+      <li><i class="fas fa-cloud" aria-hidden="true"></i><span>Cloud architecture</span></li>
+    </ul>
+  </section>
 
 <!-- Metrics & Impact Counter (Stats Dashboard) -->
 <div class="row g-3 my-5">
@@ -56,24 +61,25 @@ A premier collective of developers, technical writers, and technology specialist
   </div>
 </div>
 
-## Connect With Me
-
-You can find me here:
-<!-- - [GitHub](https://github.com/jeffkessie) -->
-- [LinkedIn](https://www.linkedin.com/in/jkessie/)
+<section class="about-connect">
+  <p class="cloud-content-eyebrow">Connect</p>
+  <h2>Follow the work.</h2>
+  <a href="https://www.linkedin.com/in/jkessie/" class="about-connect-link"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+</section>
+</div>
 
 <style>
   .bg-glass {
-    background: var(--card-bg, rgba(30, 41, 59, 0.95));
-    border: 1px solid var(--border-color, rgba(0, 120, 215, 0.15)) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(145deg, rgba(15, 37, 70, 0.9), rgba(5, 17, 38, 0.88));
+    border: 1px solid rgba(125, 211, 252, 0.2) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.07);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
   
   .bg-glass:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0, 120, 215, 0.2);
-    border-color: rgba(0, 120, 215, 0.35) !important;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34), 0 0 28px rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.62) !important;
   }
 
   .stat-card {
@@ -87,6 +93,78 @@ You can find me here:
 
   .text-sky {
     color: rgb(125, 211, 252);
+  }
+
+  .about-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    margin-bottom: 3rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid rgba(125, 211, 252, 0.18);
+    border-radius: 1.25rem;
+    background: linear-gradient(145deg, rgba(15, 37, 70, 0.82), rgba(5, 17, 38, 0.78));
+    box-shadow: 0 1.1rem 3rem rgba(0, 0, 0, 0.25);
+  }
+
+  .about-lede {
+    margin: 0;
+    color: #e2e8f0;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    line-height: 1.7;
+  }
+
+  .about-focus-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about-focus-list li {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    color: #c7d5e8;
+  }
+
+  .about-focus-list i {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 0.65rem;
+    background: rgba(14, 165, 233, 0.1);
+    color: #38bdf8;
+  }
+
+  .about-page .stat-label,
+  .about-page .text-muted {
+    color: #bdcbe0 !important;
+  }
+
+  .about-connect {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(125, 211, 252, 0.18);
+  }
+
+  .about-connect h2 {
+    color: #fff;
+  }
+
+  .about-connect-link {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid rgba(125, 211, 252, 0.4);
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.1);
   }
 
   .github-card {
@@ -103,6 +181,12 @@ You can find me here:
     overflow: hidden;
     height: 2.4rem;
     line-height: 1.2rem;
+  }
+
+  @media (max-width: 767px) {
+    .about-intro {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 

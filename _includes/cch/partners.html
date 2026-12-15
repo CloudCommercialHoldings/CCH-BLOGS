@@ -1,0 +1,15 @@
+<section class="cch-partners" aria-label="AWS Partner programs">
+  <h2>{{ site.data.cch.partners.label }}</h2>
+  <p>{{ site.data.cch.partners.text }}</p>
+  <ul>
+    {% for item in site.data.cch.partners.items %}
+      <li>
+        {% if include.prefixed %}
+          <img src="{{ item.image | relative_url }}" alt="{{ item.name }}" width="640" height="360">
+        {% else %}
+          <img src="{{ item.image }}" alt="{{ item.name }}" width="640" height="360">
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>

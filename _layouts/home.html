@@ -1,116 +1,159 @@
 ---
 layout: default
+refactor: false
 ---
 
 {% include lang.html %}
 
-<article class="cch">
-  <header class="cch-hero">
-    <p class="cch-eyebrow">{{ site.data.cch.hero.eyebrow }}</p>
-    <h1>{{ site.data.cch.hero.title }}</h1>
-    <p>{{ site.data.cch.hero.lede }}</p>
-    <p class="cch-actions">
-      <a class="cch-btn" href="{{ site.data.cch.hero.primary_url | relative_url }}">{{ site.data.cch.hero.primary }}</a>
-      <a class="cch-btn cch-btn-ghost" href="{{ site.data.cch.hero.secondary_url | relative_url }}">{{ site.data.cch.hero.secondary }}</a>
-    </p>
-  </header>
+<section class="journey-scroll" aria-label="The Cloud Journey">
+  <div class="journey-stage">
+    <div class="journey-sky" aria-hidden="true">
+      <span class="journey-nebula journey-nebula-one"></span>
+      <span class="journey-nebula journey-nebula-two"></span>
+      <span class="journey-stars"></span>
+    </div>
 
-  <ul class="cch-proof">
-    {% for stat in site.data.cch.proof %}
-      <li>
-        <strong>{{ stat.value }}</strong>
-        <span>{{ stat.label }}</span>
-      </li>
-    {% endfor %}
-  </ul>
-
-  <h2 class="cch-sub">What we deliver</h2>
-  <div class="cch-grid">
-    {% for practice in site.data.cch.practices %}
-      <a class="cch-card" href="{{ '/solutions/' | append: practice.id | append: '/' | relative_url }}">
-        <span class="cch-card-icon" aria-hidden="true">
-          {% case practice.id %}
-            {% when 'cybersecurity' %}<i class="fas fa-shield-halved"></i>
-            {% when 'cloud' %}<i class="fas fa-cloud"></i>
-            {% when 'ai' %}<i class="fas fa-brain"></i>
-            {% when 'software' %}<i class="fas fa-code"></i>
-          {% endcase %}
-        </span>
-        <h3>{{ practice.title }}</h3>
-        <p>{{ practice.summary }}</p>
+    <div class="journey-intro">
+      <p class="journey-kicker">Cloud Commercial Holdings</p>
+      <h1>Securing Artificial Intelligence.<br>Amplifying Super Intelligence</h1>
+      <p>Explore our cloud solutions and real-world success stories.</p>
+      <a href="{{ '/case-studies/' | relative_url }}" class="journey-intro-card">
+        <span class="journey-rocket" aria-hidden="true"><i class="fas fa-rocket"></i></span>
+        <strong>Accelerate Your Cloud Strategy</strong>
+        <span>Discover how AWS, Azure, and Google Cloud can power your innovation journey.</span>
+        <b>Explore Case Studies <i class="fas fa-arrow-right" aria-hidden="true"></i></b>
       </a>
-    {% endfor %}
-    <a class="cch-card" href="{{ '/services/' | relative_url }}">
-      <span class="cch-card-icon" aria-hidden="true"><i class="fas fa-headset"></i></span>
-      <h3>Services</h3>
-      <p>Security as a Service, and support after a build ships.</p>
+      <span class="journey-scroll-cue" aria-hidden="true">Scroll to ride <i class="fas fa-arrow-down"></i></span>
+    </div>
+
+    <svg class="journey-track" viewBox="0 0 1000 1000" role="img" aria-label="A roller coaster track connecting AWS, Microsoft Azure, and Google Cloud">
+      <defs>
+        <filter id="journey-rail-glow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5" result="blur"></feGaussianBlur>
+          <feMerge>
+            <feMergeNode in="blur"></feMergeNode>
+            <feMergeNode in="SourceGraphic"></feMergeNode>
+          </feMerge>
+        </filter>
+      </defs>
+
+      <path class="journey-rail-shadow" d="M500 170 C650 90 810 120 770 250 C735 365 515 345 365 470 C235 578 350 680 650 640 C850 615 890 760 720 825 C565 885 425 900 515 990"></path>
+      <path class="journey-rail-ties" d="M500 170 C650 90 810 120 770 250 C735 365 515 345 365 470 C235 578 350 680 650 640 C850 615 890 760 720 825 C565 885 425 900 515 990"></path>
+      <path class="journey-rail journey-rail-blue" d="M500 170 C650 90 810 120 770 250 C735 365 515 345 365 470 C235 578 350 680 650 640 C850 615 890 760 720 825 C565 885 425 900 515 990"></path>
+      <path class="journey-rail journey-rail-violet" d="M500 170 C650 90 810 120 770 250 C735 365 515 345 365 470 C235 578 350 680 650 640 C850 615 890 760 720 825 C565 885 425 900 515 990"></path>
+    </svg>
+
+    <svg class="journey-car-layer" viewBox="0 0 1000 1000" aria-hidden="true">
+      <defs>
+        <radialGradient id="journey-car-fade">
+          <stop offset="68%" stop-color="white"></stop>
+          <stop offset="100%" stop-color="black"></stop>
+        </radialGradient>
+        <mask id="journey-car-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-155" y="-110" width="310" height="220">
+          <rect x="-155" y="-110" width="310" height="220" fill="url(#journey-car-fade)"></rect>
+        </mask>
+      </defs>
+      <path id="journey-motion-path" d="M500 170 C650 90 810 120 770 250 C735 365 515 345 365 470 C235 578 350 680 650 640 C850 615 890 760 720 825 C565 885 425 900 515 990" fill="none" stroke="none"></path>
+      <g id="journey-coaster" class="journey-coaster">
+        <image href="{{ '/assets/img/home/journey/coaster-car-riders.webp' | relative_url }}" x="-150" y="-105" width="300" height="225" preserveAspectRatio="xMidYMid meet" mask="url(#journey-car-mask)"></image>
+      </g>
+    </svg>
+
+    <article class="journey-node journey-node-aws" data-destination="aws">
+      <img src="{{ '/assets/img/home/journey/aws-cloud.webp' | relative_url }}" alt="" width="1024" height="768">
+      <div class="journey-cloud-content">
+        <div class="journey-brand journey-brand-aws" aria-label="AWS">
+          <strong>aws</strong><span></span>
+        </div>
+        <div class="journey-case-list">
+          <p>AWS Case Studies</p>
+          <a href="{{ '/case-studies/legacy-migration/' | relative_url }}">Federal Cloud Migration <i class="fas fa-arrow-right"></i></a>
+          <a href="{{ '/case-studies/security-program/' | relative_url }}">Secure Workloads on AWS <i class="fas fa-arrow-right"></i></a>
+          <a href="{{ '/case-studies/delivery-automation/' | relative_url }}">Scalable Infrastructure <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="journey-node journey-node-azure" data-destination="azure">
+      <img src="{{ '/assets/img/home/journey/azure-cloud.webp' | relative_url }}" alt="" width="1024" height="768">
+      <div class="journey-cloud-content">
+        <div class="journey-brand journey-brand-azure" aria-label="Microsoft Azure">
+          <svg viewBox="0 0 72 72" aria-hidden="true">
+            <path d="M8 55 32 10l14 25-16 20Z" fill="#0078d4"></path>
+            <path d="m32 10 32 45H30l16-20Z" fill="#50e6ff"></path>
+          </svg>
+          <strong>Microsoft<br>Azure</strong>
+        </div>
+        <div class="journey-case-list">
+          <p>Azure Case Studies</p>
+          <a href="{{ '/case-studies/legacy-migration/' | relative_url }}">Hybrid Cloud Strategy <i class="fas fa-arrow-right"></i></a>
+          <a href="{{ '/case-studies/security-program/' | relative_url }}">Enterprise Security <i class="fas fa-arrow-right"></i></a>
+          <a href="{{ '/case-studies/delivery-automation/' | relative_url }}">Data Platform Modernization <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="journey-node journey-node-gcp" data-destination="gcp">
+      <img src="{{ '/assets/img/home/journey/gcp-cloud.webp' | relative_url }}" alt="" width="1024" height="768">
+      <div class="journey-cloud-content">
+        <div class="journey-brand journey-brand-gcp" aria-label="Google Cloud">
+          <svg viewBox="0 0 72 54" aria-hidden="true">
+            <path d="M22 44H53a15 15 0 0 0 2-30A24 24 0 0 0 12 23 11 11 0 0 0 22 44Z" fill="none" stroke="#4285f4" stroke-width="9"></path>
+            <path d="M12 24A24 24 0 0 1 25 4" fill="none" stroke="#ea4335" stroke-width="9"></path>
+            <path d="M25 4a24 24 0 0 1 26 8" fill="none" stroke="#fbbc05" stroke-width="9"></path>
+            <path d="M12 24A11 11 0 0 0 22 44" fill="none" stroke="#34a853" stroke-width="9"></path>
+          </svg>
+          <strong>Google Cloud</strong>
+        </div>
+        <div class="journey-case-list">
+          <p>Google Cloud Case Studies</p>
+          <a href="{{ '/case-studies/security-program/' | relative_url }}">AI/ML at Scale <i class="fas fa-arrow-right"></i></a>
+          <a href="{{ '/case-studies/delivery-automation/' | relative_url }}">Cloud Optimization <i class="fas fa-arrow-right"></i></a>
+          <a href="{{ '/case-studies/legacy-migration/' | relative_url }}">Modern Data Analytics <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </article>
+
+    <div class="journey-city-horizon" aria-hidden="true"></div>
+
+    <div class="journey-finale">
+      <p>Three clouds. One secure journey.</p>
+      <h2>Build the platform your mission needs.</h2>
+      <div>
+        <a href="{{ '/inquiries/' | relative_url }}" class="journey-primary-button">Get in Touch <i class="fas fa-arrow-right"></i></a>
+        <a href="{{ '/services/' | relative_url }}" class="journey-secondary-button">Explore Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="journey-static" aria-label="Cloud destinations">
+  <header class="journey-static-hero">
+    <p class="journey-kicker">Cloud Commercial Holdings</p>
+    <h1>The Cloud Journey</h1>
+    <p>Explore our cloud solutions and real-world success stories.</p>
+  </header>
+  <div class="journey-mobile-rail" aria-hidden="true">
+    <img src="{{ '/assets/img/home/journey/coaster-car-riders.webp' | relative_url }}" alt="">
+  </div>
+  <div class="journey-static-clouds">
+    <a href="{{ '/case-studies/legacy-migration/' | relative_url }}" class="journey-static-cloud">
+      <img src="{{ '/assets/img/home/journey/aws-cloud.webp' | relative_url }}" alt="">
+      <span><strong>AWS</strong> Federal cloud migration and secure infrastructure</span>
+    </a>
+    <a href="{{ '/case-studies/security-program/' | relative_url }}" class="journey-static-cloud">
+      <img src="{{ '/assets/img/home/journey/azure-cloud.webp' | relative_url }}" alt="">
+      <span><strong>Microsoft Azure</strong> Hybrid strategy and enterprise security</span>
+    </a>
+    <a href="{{ '/case-studies/delivery-automation/' | relative_url }}" class="journey-static-cloud">
+      <img src="{{ '/assets/img/home/journey/gcp-cloud.webp' | relative_url }}" alt="">
+      <span><strong>Google Cloud</strong> AI, analytics, and cloud optimization</span>
     </a>
   </div>
+  {% include cch/city-horizon.html %}
+</section>
 
-  <h2 class="cch-sub">Industries</h2>
-  <div class="cch-grid">
-    {% for item in site.data.cch.industries.items %}
-      <a class="cch-card" href="{{ '/industries/' | relative_url }}">
-        <span class="cch-card-index" aria-hidden="true">0{{ forloop.index }}</span>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.text }}</p>
-      </a>
-    {% endfor %}
-  </div>
-
-  <h2 class="cch-sub">Where to start</h2>
-  <div class="cch-stack">
-    {% for item in site.data.cch.router %}
-      <a class="cch-row" href="{{ item.url | relative_url }}">
-        <strong>{{ item.pain }}</strong>
-        <span>{{ item.text }}</span>
-        <em>{{ item.label }}</em>
-      </a>
-    {% endfor %}
-  </div>
-
-  <h2 class="cch-sub">Case studies</h2>
-  <div class="cch-stack">
-    {% for item in site.data.cch.cases %}
-      <a class="cch-row" href="{{ '/case-studies/' | append: item.id | append: '/' | relative_url }}">
-        <strong>{{ item.title }}</strong>
-        <span>{{ item.context }}</span>
-        <em>{{ item.metric }}</em>
-      </a>
-    {% endfor %}
-  </div>
-  <p><a href="{{ '/case-studies/' | relative_url }}">All case studies</a></p>
-
-  {% assign training = site.tabs | where: "title", "Career Advancement Training" | first %}
-  {% if training %}
-    <h2 class="cch-sub">Training</h2>
-    <div class="cch-grid">
-      {% for course in training.courses limit: 3 %}
-        <a class="cch-card" href="{{ training.url | relative_url }}">
-          <span class="cch-card-icon" aria-hidden="true"><i class="fas fa-arrow-trend-up"></i></span>
-          <h3>{{ course.title }}</h3>
-          <p>{{ course.short_desc }}</p>
-          <em>{{ course.price }} · {{ course.duration }}</em>
-        </a>
-      {% endfor %}
-    </div>
-  {% endif %}
-
-  <h2 class="cch-sub">How an engagement runs</h2>
-  {% include cch/process.html %}
-
-  <h2 class="cch-sub">Latest from the blog</h2>
-  <div class="cch-stack">
-    {% for post in site.posts limit: 3 %}
-      <a class="cch-row" href="{{ post.url | relative_url }}">
-        <strong>{{ post.title }}</strong>
-        <span>{{ post.description | default: post.excerpt | strip_html | truncate: 140 }}</span>
-      </a>
-    {% endfor %}
-  </div>
-  <p><a href="{{ '/archives/' | relative_url }}">All posts</a></p>
-
-  {% include cch/cta.html %}
-</article>
-
-{% include cch/effects.html %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" defer></script>
+<script src="{{ '/assets/js/home-coaster.js' | relative_url }}" defer></script>

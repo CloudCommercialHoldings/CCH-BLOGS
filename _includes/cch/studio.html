@@ -1,26 +1,36 @@
-<article class="cch">
-{% include cch/crumb.html %}
+<div class="cch-cinematic cch-view-{{ page.view | default: 'page' }}{% if page.practice_id %} cch-practice-{{ page.practice_id }}{% endif %}">
+  <div class="cch-atmosphere" aria-hidden="true">
+    <span class="cch-atmosphere-stars"></span>
+    <span class="cch-atmosphere-cloud cch-atmosphere-cloud-one"></span>
+    <span class="cch-atmosphere-cloud cch-atmosphere-cloud-two"></span>
+  </div>
 
-{% case page.view %}
-  {% when 'solutions' %}
-    {% include cch/solutions.html %}
-  {% when 'services' %}
-    {% include cch/services.html %}
-  {% when 'service' %}
-    {% include cch/service.html %}
-  {% when 'hub' %}
-    {% include cch/practice.html %}
-  {% when 'leaf' %}
-    {% include cch/leaf.html %}
-  {% when 'industries' %}
-    {% include cch/industries.html %}
-  {% when 'faqs' %}
-    {% include cch/faqs.html %}
-  {% when 'cases' %}
-    {% include cch/cases.html %}
-  {% when 'case' %}
-    {% include cch/case.html %}
-{% endcase %}
-</article>
+  <article class="cch cch-cinematic-content">
+  {% include cch/crumb.html %}
+
+  {% case page.view %}
+    {% when 'solutions' %}
+      {% include cch/solutions.html %}
+    {% when 'services' %}
+      {% include cch/services.html %}
+    {% when 'service' %}
+      {% include cch/service.html %}
+    {% when 'hub' %}
+      {% include cch/practice.html %}
+    {% when 'leaf' %}
+      {% include cch/leaf.html %}
+    {% when 'industries' %}
+      {% include cch/industries.html %}
+    {% when 'faqs' %}
+      {% include cch/faqs.html %}
+    {% when 'cases' %}
+      {% include cch/cases.html %}
+    {% when 'case' %}
+      {% include cch/case.html %}
+  {% endcase %}
+  </article>
+
+  {% include cch/city-horizon.html %}
+</div>
 
 {% include cch/effects.html %}

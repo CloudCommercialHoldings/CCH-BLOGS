@@ -79,7 +79,7 @@ footer:
         url: /inquiries/
 
 proof:
-  - value: 100k+
+  - value: 280k+
     label: Lines of code written
   - value: 20+
     label: Professional certifications
@@ -88,17 +88,38 @@ proof:
   - value: 5
     label: Open source tools contributed
 
+partners:
+  label: AWS Partner
+  text: Cloud Commercial Holdings is an AWS Partner for SAP software, healthcare software, and the Well-Architected Partner Program.
+  items:
+    - name: AWS Partner, SAP Software
+      image: /assets/img/partners/aws-partner-sap.png
+    - name: AWS Partner, Healthcare Software
+      image: /assets/img/partners/aws-partner-healthcare.png
+    - name: AWS Well-Architected Partner Program
+      image: /assets/img/partners/aws-partner-well-architected.png
+
 hero:
-  eyebrow: Security as a Service · Upper Marlboro, MD
-  title: Cloud, security, and software. From the assessment to the handoff.
-  lede: Cloud Commercial Holdings is a consulting practice. We assess, design, and build, then stay until your team can run what we delivered.
+  eyebrow: AWS Partner · Security as a Service · Upper Marlboro, MD
+  title_lead: "Cloud, Security, and Software. From Assessment to Assurance."
+  title_phrases:
+  - "Assessment & Discovery"
+  - "Strategy & Advisory"
+  - "Deployment & Integration"
+  - "Service Transition"
+  - "Continuous Monitoring"
+  - "Security Operations"
+  - "Compliance & Authorization"
+  - "Ongoing Support & Optimization"
+
+  lede: We assess, design, and deliver.
   primary: Talk to us
   primary_url: /inquiries/
   secondary: See the work
   secondary_url: /case-studies/
 
 pains:
-  - title: The migration never got a plan
+  - title: Manual Processes Holding Operations Back
     text: Legacy systems are still waiting on an order of work, an owner, and a decision about what actually moves.
   - title: The security program is a document
     text: Requirements are written down. Logging, identity, and the architecture were never made into one system.
@@ -111,53 +132,53 @@ pains:
 
 process:
   - title: Discovery
-    text: Map what you run, what hurts, and who owns it.
+    text: Understand your current environment, identify key challenges, uncover gaps, and clarify ownership across teams and systems.
   - title: Assessment
-    text: Name the gaps and the order to fix them.
+    text: Identify critical gaps, prioritize risks, and define a clear roadmap for improvement.
   - title: Design
-    text: Write the target architecture, the controls, and the plan.
+    text: Align technology, processes, and people around a scalable, secure, and sustainable solution.
   - title: Build
-    text: Deliver against that plan in working increments.
+    text: We'll bring the plan to life by implementing, testing, and delivering solutions one step at a time.
   - title: Validate
-    text: You test it before anyone calls it done.
+    text: We test the solution, confirm everything works as expected, and fix any issues before delivery.
   - title: Support
-    text: The engagement does not end at launch.
+    text: Provide ongoing support, resolve issues, and keep everything running smoothly after launch.
 
 router:
-  - pain: The estate is still on old systems
-    text: Start with cloud. Architecture first, then what moves, then the automation that keeps it there.
+  - pain: Is the organization is still operating on legacy systems?
+    text: Prioritize modernizing the legacy architecture first, then implement automation to streamline operations.
     url: /solutions/cloud/
     label: Cloud
-  - pain: An audit or a control gap is the reason you called
-    text: Start with cybersecurity. Assess the risk, then the logging, then the Zero Trust design.
+  - pain: Audit demands, control gaps, and pressure from assessors to demonstrate compliance and provide evidence of effective controls.
+    text: Start by assessing cybersecurity risks and control gaps. Then develop a Zero Trust architecture to strengthen security and compliance.
     url: /solutions/cybersecurity/
     label: Cybersecurity
-  - pain: The data does not line up
-    text: Start with AI and machine learning. Anomaly detection and data mapping before another dashboard.
+  - pain: Data integrity issues and inconsistent datasets are limiting the accuracy of AI and machine learning models.
+    text: Prioritize AI and machine learning to identify data integrity issues through anomaly detection and data mapping.
     url: /solutions/ai/
     label: AI & Machine Learning
-  - pain: You need something built
-    text: Start with software. A site, a web app, or a mobile app, with support named up front.
+  - pain: You have a need for custom solution development
+    text: Define the software solution, whether a website, web application, or mobile app.
     url: /solutions/software/
     label: Software
-  - pain: You need it looked after
-    text: Start with services. A retained security program, or support after the build.
+  - pain: Need ongoing monitoring, proactive maintenance, and responsive customer support?
+    text: We will establish ongoing managed services, including continuous security monitoring, proactive maintenance, and dedicated support to keep systems secure, reliable, and running smoothly.
     url: /services/
     label: Services
 
 practices:
   - id: cybersecurity
     title: Cybersecurity
-    summary: Risk assessments, logging, and Zero Trust design for government and commercial systems.
-    lede: Risk, logging, and architecture treated as one program instead of three vendors.
-    argument: A security program that lives in a binder does not survive an incident. The work is to connect the assessment, the events you can actually use, and a Zero Trust design your team can operate.
+    summary: FedRAMP and DoD authorization, with Zero Trust and continuous monitoring inside the boundary.
+    lede: The authorization package, the boundary, and the monitoring have to describe the same system.
+    argument: An authority to operate fails when the System Security Plan describes controls the account does not run. We set the boundary, enforce a Zero Trust model inside it, and keep monitoring and incident response on that system through prepare, authorize, and monitor. Impact levels in scope are FedRAMP Moderate and High, and DoD IL2, IL4, IL5, and IL6.
     challenges:
       - title: Controls written, not running
         text: Policies exist. The identity, device, and network controls they describe were never built.
-      - title: Logs without a path
-        text: Data is collected. There is no path from an alert to the system, the owner, and the next action.
-      - title: Tools bought before the assessment
-        text: The stack was purchased to satisfy a requirement. Nobody mapped it to the risks that matter.
+      - title: The package and the boundary disagree
+        text: The SSP names a system the assessor cannot find in the account. That gap is the finding.
+      - title: Authorization ends at the signature
+        text: The system changes the next week. Nobody owns the evidence, the drift, or the incident path.
     decision:
       title: Assess, design, or operate
       columns:
@@ -174,13 +195,29 @@ practices:
           cells:
             - A risk assessment and a fix order
             - Zero Trust design tied to that assessment
-            - Security as a Service, on a cadence
+            - Security as a Service
         - criteria: Start
           cells:
             - Risk assessment
             - Zero Trust design
             - Security as a Service
     capabilities:
+      - id: fedramp-dod
+        title: FedRAMP and DoD Authorization
+        summary: A boundary you can defend, the System Security Plan, and monitoring that stays on after the decision.
+        bullets:
+          - Secure-by-design boundary for FedRAMP Moderate and High and for DoD IL2, IL4, IL5, and IL6
+          - System Security Plan, control implementation, and evidence taken from the deployed system
+          - Continuous monitoring and incident response scoped with the authorization, not added after the signature
+          - "Zero Trust inside the boundary: no implicit trust between workloads because they share an account or a VPC"
+      - id: continuous-authorization
+        title: Continuous Authorization
+        summary: FISMA continuous ATO for systems that cannot stop at a point-in-time authority to operate.
+        bullets:
+          - Audit-ready landing zone with the monitoring controls running, not written as future work
+          - Management, operational, and technical controls updated when the system changes
+          - Ongoing authorization evidence produced on the cadence the agency already has to meet
+          - Vulnerability findings tied to an owner and a change in the baseline, not a spreadsheet
       - id: risk-assessment
         title: Risk Assessment
         summary: Map the systems, the data, and the control gaps before anyone buys another tool.
@@ -205,9 +242,9 @@ practices:
 
   - id: cloud
     title: Cloud
-    summary: Architecture, migration, and automation on AWS and Azure.
-    lede: Get the estate onto a cloud platform with an architecture and a way to keep it from drifting.
-    argument: Moving systems without an architecture just relocates the mess. The useful sequence is the target, the move, then the automation that makes the next change boring.
+    summary: Landing zones, migration, and infrastructure as code on AWS and Azure. AWS Partner for SAP software, healthcare software, and Well-Architected.
+    lede: Draw the landing zone, deploy it as code, and keep the authorized configuration from drifting. The AWS work is done as an AWS Partner.
+    argument: The expensive part of an authorization is rework. A control applied by hand, a baseline that drifted, a finding that returns because the fix never made it into the template. Infrastructure as code and security-as-code put the authorized state in the deployment.
     challenges:
       - title: No migration order
         text: Everything is "in scope." Nothing has an owner, a dependency, or a reason to go first.
@@ -236,10 +273,10 @@ practices:
     capabilities:
       - id: architecture
         title: Architecture
-        summary: A target for accounts, network, identity, and how changes get deployed.
+        summary: A landing zone for accounts, network, identity, and the way changes get deployed.
         bullets:
-          - Draw the landing zone before moving a workload
-          - Identity and network are part of the design, not a follow-up
+          - Draw the landing zone, the identity model, and the network before moving a workload
+          - Workload protection and logging are part of the design, not a tool added at the end
           - The diagram is something the team can change later
       - id: migration
         title: Migration
@@ -249,18 +286,35 @@ practices:
           - Sequence waves so the business can still operate
           - The founder's delivery record includes a migration of more than 100 legacy systems while at Booz Allen Hamilton, with a Zero Trust architecture
       - id: automation
-        title: Automation
-        summary: Environments defined in code so delivery does not live in one person's head.
+        title: Infrastructure as Code
+        summary: Secure configuration deployed as code, then watched so the authorized baseline is the one still running.
         bullets:
           - AWS CloudFormation and Pulumi, used on real delivery work at Amazon Web Services
-          - Repeatable accounts and environments
-          - A path the next engineer can run without a tour
+          - Security-as-code baselines for accounts, network, and identity, deployed with the environment
+          - Continuous monitoring against that baseline from prepare, through authorization, and after
+          - Drift and vulnerability findings point at the template, so the fix is not done twice by hand
+        examples:
+          - label: The control is in the template
+            code: |
+              Resources:
+                EvidenceBucket:
+                  Type: AWS::S3::Bucket
+                  Properties:
+                    PublicAccessBlockConfiguration:
+                      BlockPublicAcls: true
+                      BlockPublicPolicy: true
+                      IgnorePublicAcls: true
+                      RestrictPublicBuckets: true
+                    BucketEncryption:
+                      ServerSideEncryptionConfiguration:
+                        - ServerSideEncryptionByDefault:
+                            SSEAlgorithm: AES256
 
   - id: ai
     title: AI & Machine Learning
-    summary: Anomaly detection, data mapping, and automation that remove handoffs.
-    lede: Use machine learning where the data is already trying to tell you something, and automation where a person is still the interface.
-    argument: Most of this work is not a model. It is getting the data to mean the same thing in both systems, then deciding what a person should stop doing by hand.
+    summary: Anomaly detection, neural-network mapping, and transformer pipelines, including the work to authorize them.
+    lede: An AI system is in scope the moment it touches government data. The model, the data path, and the authorization package have to be built together.
+    argument: Accuracy does not get a system authorized. The boundary has to name the model, the training and inference path, what the pipeline is allowed to retain, and how a change gets reassessed.
     challenges:
       - title: Anomalies found too late
         text: The signal is in the data. Nobody is watching it until the incident or the report.
@@ -283,6 +337,14 @@ practices:
           - Map fields, owners, and the exceptions
           - Treat the exceptions as part of the design
           - Leave the mapping where the next person can read it
+      - id: ai-authorization
+        title: Authorization for AI Systems
+        summary: Put anomaly detection, neural-network mapping, and transformers inside an ATO boundary an assessor can read.
+        bullets:
+          - Boundary, data flow, and the System Security Plan entries for the model and the services it calls
+          - Supply-chain review of models, libraries, weights, and the endpoints the pipeline depends on
+          - Ongoing assessment when the model, the features, or the prompt path changes
+          - Firm-fixed scope, with the price and the delivery commitment written before the work starts
       - id: automation
         title: Process Automation
         summary: Take a repeated handoff out of someone's week, including Power Automate where that is the tool you already have.
@@ -297,60 +359,87 @@ practices:
     lede: Custom software for the workflow you actually have, with support named before the build starts.
     argument: The build is the easy part to buy. The failure is an application nobody can change six months later. We scope the support with the build.
     challenges:
-      - title: The site is the brochure and the system
-        text: Marketing pages and the tool the business runs on got built as the same pile of templates.
-      - title: The app copies a spreadsheet
-        text: The workflow was never written down, so the software froze the workaround.
-      - title: Mobile was a resize
-        text: The field workflow needed its own path. It got a narrower desktop screen.
+      - title: Security was added after deployment
+        text: Websites and applications were built for functionality first, leaving security gaps in the architecture.
+      - title: User access is hard to control
+        text: Weak authentication and access controls expose sensitive data and application features.
+      - title: APIs exposure sensitive data
+        text: Poorly secured APIs create entry points for unauthorized access and data exposure.
     capabilities:
       - id: websites
         title: Custom Websites
-        summary: A site with a job. Information, inquiry, or an operation your team repeats.
+        summary: A website with a clear purpose sharing information, answering questions, or supporting tasks your team handles regularly.
         bullets:
           - Decide what the site has to do before choosing a stack
           - Keep content editable by the people who own it
           - Ship with a named way to get support
       - id: web-apps
         title: Web Applications
-        summary: The internal or client-facing tool that replaces the spreadsheet and the inbox.
+        summary: A custom internal or client-facing application that replaces manual spreadsheets, scattered emails
         bullets:
           - Write the workflow down before building screens
-          - Role, data, and the unhappy path are in scope
-          - The team that will run it can change it
+          - Designed so your team can manage, maintain, and update it independently without relying on developers for every change.
       - id: mobile
         title: Mobile Applications
-        summary: A mobile path for work that does not happen at a desk.
+        summary: A mobile application that enables your team to work, access information.
         bullets:
-          - Design the field task, not a shrunk website
-          - Offline and flaky networks are part of the spec when the work requires them
-          - The same support model as the web app
+          - Design the field task flow before choosing a framework
+          - Offline and unsure networks are part of the spec when the work requires them
 
 services:
   - id: ai-and-machine-learning
     title: AI Powered Solutions & Machine Learning
-    summary: Anomaly detection, data mapping, and automation that take repeated handoffs off the team.
-    lede: Use the data you already have, then automate the transfer a person is still doing by hand.
+    summary: Get AI systems authorized. Anomaly detection, neural-network mapping, and transformer pipelines with a boundary an assessor can trace.
+    lede: An AI system does not get an authority to operate because the model scores well. It gets one when the boundary, the data lineage, and the monitoring are in the package and stay current after the model changes.
     points:
-      - Anomaly detection
-      - Intelligent data mapping and transformation
-      - Power Automate
+      - Anomaly detection scoped as a control, with a defined normal, an owner, and an evidence trail
+      - Neural-network and feature mapping written so the SSP can name inputs, outputs, and where the model is allowed to act
+      - Transformer pipelines, including what data they see and what they are not allowed to retain
+      - Authorization package for the AI system, AI model configuration changes through documented system boundaries, data-flow diagrams, model security controls, architectural diagrams
+      - Supply-chain vulnerability review of models, libraries, weights, and the services the pipeline calls
+      - Ongoing assessment after authorization and ATO package integrity across AI model configuration changes
+      - Intelligent data mapping and transformation, and Power Automate
   - id: cybersecurity-program-management
     title: Cybersecurity Program Management
-    summary: Risk assessment, logging, and Zero Trust design treated as one program.
-    lede: A security program that connects the assessment, the events you can use, and the design your team can run.
+    summary: Authorization for FedRAMP Moderate and High, and for DoD IL2, IL4, IL5, and IL6. Boundary, controls, and the package kept on the same system.
+    lede: Set the authorization boundary, implement the controls for that impact level, and keep the package tied to what is actually deployed. Cloud, virtual machine, container, and serverless get the same control intent.
     points:
-      - Risk assessment
-      - Logging and monitoring
-      - Zero Trust solution design
+      - FedRAMP Moderate and High, and DoD Impact Levels 2, 4, 5, and 6
+      - Boundary definition, data flows, and a System Security Plan written against the running architecture
+      - NIST SP 800-53 control selection and implementation evidence, mapped to the system rather than a control catalog
+      - "Zero Trust as the security model: identity, device, and workload, enforced inside the boundary"
+      - Prepare, authorize, and monitor run as one sequence, with the same people on all three
+      - Deployment on cloud platforms, virtual machines, containers, and serverless without a separate control story for each
+      - Risk assessment, logging, and the authorization package kept in one program
   - id: cloud
     title: Cloud
-    summary: Architecture, migration, and automation on AWS and Azure.
-    lede: Draw the target, move what should move, then put the environment in code.
+    summary: Landing zones and infrastructure as code, with security-as-code baselines and continuous monitoring on AWS and Azure.
+    lede: Deploy the authorized configuration. Do not describe it after the environment already drifted. This is AWS Partner work.
     points:
-      - Architecture
-      - Migration
-      - Automation with CloudFormation and Pulumi
+      - AWS Partner for SAP software, healthcare software, and the Well-Architected Partner Program
+      - Landing zone design for accounts, network, identity, logging, and incident response
+      - Infrastructure as code with AWS CloudFormation and Pulumi
+      - Security-as-code baselines deployed with the environment, not applied by hand afterward
+      - Continuous monitoring against that baseline across prepare, authorize, and monitor
+      - Workload protection and vulnerability findings traced back to the template that built the system
+      - Migration order for what moves, what is rebuilt, and what is retired
+      - Cloud, security, and compliance guidance through the authorization steps (RMF)
+    examples:
+      - label: Infrastructure as code, not a screenshot
+        code: |
+          Resources:
+            EvidenceBucket:
+              Type: AWS::S3::Bucket
+              Properties:
+                PublicAccessBlockConfiguration:
+                  BlockPublicAcls: true
+                  BlockPublicPolicy: true
+                  IgnorePublicAcls: true
+                  RestrictPublicBuckets: true
+                BucketEncryption:
+                  ServerSideEncryptionConfiguration:
+                    - ServerSideEncryptionByDefault:
+                        SSEAlgorithm: AES256
   - id: web-development
     title: Web Development Consulting
     summary: Sites, web apps, and mobile apps, with support named before the build starts.
@@ -362,30 +451,40 @@ services:
       - Ongoing support
   - id: security-as-a-service
     title: Security as a Service
-    summary: A retained security program. Assessment, monitoring guidance, and design, on a cadence you can plan.
-    lede: For teams that need the program run, not another one-time report.
+    summary: Continuous Authorization. The landing zone, the controls, and the evidence stay current after the signature.
+    lede: A point-in-time ATO goes stale the week the system changes. This is the operating cadence that keeps a FISMA authorization true.
     points:
-      - A named scope across risk, logging, and design
-      - A review cadence instead of a project that ends
-      - Work that stays with the people who assessed the environment
+      - Audit-ready landing zone kept under continuous monitoring
+      - Management, operational, and technical controls updated as the system changes
+      - Ongoing authorization evidence utilizing AWS Security Hub, Azure Security Center, and Splunk
+      - Vulnerability management tied to the baseline with Nessus, AWS Inspector, and Azure Security Center
+      - Scope, cadence, and price fixed for our customer before the work starts
   - id: ongoing-support
     title: Ongoing Support
-    summary: Keep the sites and applications we ship running after launch.
-    lede: Support is scoped with the build. It is not a leftover conversation.
+    summary: Keep an authorized enclave and the systems we ship inside their control set after go-live.
+    lede: The enclave, the System Security Plan, and the monitoring have to survive the next change.
     points:
-      - Fixes and small changes after go-live
-      - A person who already knows how the system was built
-      - A reason to call before the workaround becomes the system
+      - FedRAMP support against NIST SP 800-171 and NIST SP 800-53 Revision 5
+      - A dedicated enclave for government and Department of Defense work, separated from the commercial environment
+      - Security-as-code landing zone, with the System Security Plan updated when the boundary changes
+      - Continuous monitoring after the initial assessment, including configuration drift and new findings
+      - Support with PowerShell troubleshooting commands
+    examples:
+      - label: Support with PowerShell troubleshooting
+        code: |
+          Get-Service |
+            Where-Object { $_.Status -eq 'Stopped' -and $_.StartType -eq 'Automatic' } |
+            Select-Object Name, Status, StartType
 
 industries:
-  intro: These are the sectors named in our work. Defense, civilian government, healthcare and life sciences, retail, critical infrastructure, and supply chain. The list is the record, not a gate.
+  intro: Defense, civilian government, healthcare and life sciences, retail, critical infrastructure, and supply chain.
   items:
     - title: Defense
-      text: Cloud migration and Zero Trust work where the control set is not optional.
+      text: Cloud migration and Zero Trust in DoD Impact Levels 2, 4, 5, and 6, where the control set is not optional.
     - title: Civilian
       text: Government systems that need an owner, a landing zone, and a support plan.
     - title: Healthcare & Life Science
-      text: Systems where the data, the access, and the audit trail have to stay aligned.
+      text: Systems where the data, the access, and the audit trail have to stay aligned. AWS Partner for healthcare software.
     - title: Retail
       text: Operations software and the integrations people are still doing by hand.
     - title: Critical Infrastructure
@@ -395,52 +494,51 @@ industries:
 
 cases:
   - id: legacy-migration
-    title: More than 100 legacy systems, with Zero Trust
-    context: Led while at Booz Allen Hamilton
-    metric: 100+ systems
-    summary: A cloud migration of more than 100 legacy systems, with a Zero Trust architecture rather than a copy of the old controls.
-    problem: A large estate of legacy systems had to move. Moving them without changing how access worked would have preserved the risk.
-    approach: Led the migration and put a Zero Trust security architecture in place as part of the move.
-    result: The estate moved, and access was redesigned with the migration instead of left for a later project.
+    title: 50 legacy on-premises systems, with Zero Trust implemented as part of the migration.
+    context: Consultant with Department of Defense 
+    metric: 50+ systems
+    summary: Transforming the organization's security architecture from traditional perimeter-based controls to a Zero Trust security model aligned with the AWS Well-Architected Framework Security Pillar and AWS Security Best Practices. Designed and implemented cloud security controls across identity and access management, infrastructure protection, data protection, threat detection, incident response, and security governance. Leveraged AWS Organizations, AWS Control Tower, IAM, IAM Identity Center, Service Control Policies (SCPs), and IAM Access Analyzer to establish centralized governance, enforce least-privilege access, and implement identity-centric security. Utilized Amazon VPC, Security Groups, Network ACLs, AWS Network Firewall, AWS WAF, AWS Shield, and AWS Firewall Manager to implement network segmentation, restrict unauthorized communications, and protect workloads and applications. Implemented AWS KMS, AWS Secrets Manager, AWS Certificate Manager, Amazon S3 encryption, and AWS Backup to strengthen encryption, key management, credential protection, and data security. Established centralized security visibility, continuous monitoring, and threat detection using AWS CloudTrail, AWS Config, Amazon GuardDuty, AWS Security Hub, Amazon Inspector, Amazon Macie, Amazon Detective, Amazon CloudWatch, and Amazon Security Lake.
+    problem: Migrating 50+ legacy systems to AWS without carrying forward decades of accumulated security weaknesses, excessive access privileges, and perimeter-based trust assumptions.
+    approach: Worked closely with senior architects and application leads to review existing designs, identify security gaps, agree on architectural changes, and coordinate implementation across teams. I used Jira to track migration activities, security requirements, implementation tasks, dependencies, risks, decisions, and progress through delivery.
+    result: Successfully established centralized AWS identity and access management by creating and configuring user groups, integrating ADFS for federated authentication, and enabling users to securely access shared services through their existing enterprise credentials. Implemented organization-wide IAM roles and policies enforcing least-privilege access and preventing unauthorized changes to AWS resources. Centralized security and operational logging into a dedicated Amazon S3 bucket, leveraging Amazon Kinesis Data Firehose to aggregate and deliver logs for centralized auditing, monitoring, and investigation. The result was a more controlled and secure AWS environment, providing seamless user authentication, consistent access governance, improved accountability. 
     tags:
-      - Cloud
-      - Zero Trust
-      - Migration
+      - Cloud Computing Development
+      - Zero Trust Architecture
+      - Infrastructure Migration 
   - id: delivery-automation
-    title: Automation for cloud service delivery
-    context: Built while at Amazon Web Services
-    metric: CloudFormation · Pulumi
-    summary: Automation so delivery did not depend on a checklist one person remembered.
-    problem: Service delivery was slower and less repeatable than the platform it was standing up.
-    approach: Built automation with AWS CloudFormation and Pulumi to speed up and standardize how services were delivered.
-    result: The delivery path could be run again. It did not require the original author in the room.
+    title: Secure Stage, Development, and Production Landing Zonees with Infrastructure as Code. 
+    context: Architected for a Client in the Defense Sector
+    metric: CloudFormation · YAML
+    summary: The client wanted to onboard more users into its AWS landing zone but faced security audit failures stemming from insufficient access governance and inconsistent security controls.
+    problem: The client lacked automated security governance and enforcement across its three AWS environments (Development, Staging, and Production), resulting in inconsistent security configurations, manual control implementation, and an inability to consistently enforce AWS security best practices across the entire cloud estate.
+    approach: My approach was to leverage the AWS Well-Architected Framework and Security Pillar best practices to develop standardized, compliant infrastructure deployment patterns, using AWS CloudFormation templates to provision and configure hardened EC2 instances consistently across Development, Staging, and Production; for the Kubernetes environment, I authored YAML manifests to define Custom Resource Definitions (CRDs), configure private API endpoints, and enforce secure workload deployment patterns, working with application and architecture teams to ensure infrastructure consistency, restricted access, and alignment with organizational security requirements.
+    result: Successfully brought the organization's AWS production environments into alignment with security control assessment requirements, achieving over 90% compliance across the cloud environment. Established continuous security monitoring and compliance oversight to identify configuration deviations, track control effectiveness, and maintain adherence to AWS security best practices. Additionally, implemented ongoing security training requirements to strengthen organizational security awareness, reinforce accountability, and support sustained compliance across Development, Staging, and Production environments.
     tags:
-      - AWS
+      - AWS Best Practices
       - Automation
       - Infrastructure as code
   - id: security-program
-    title: How a security engagement is structured
-    context: CCH engagement shape, not a client logo
-    metric: Assess · Log · Design
-    summary: Risk assessment, logging and monitoring, and Zero Trust design delivered as one sequence.
-    problem: Teams buy a report, a logging tool, and a reference architecture from three places. None of them matches the others.
-    approach: One program. Assess what matters, decide which events have to be usable, then design Zero Trust against those gaps.
-    result: You can point from a finding to a control, and from a control to the log that shows it is working.
+    title: Security Engagement
+    context: At Cloud Commercial Holdings, our security engagements are integrated into clients' day-to-day operations rather than treated as isolated projects, embedding proactive risk management, security governance, and continuous compliance throughout every stage of the product lifecycle, from initial architecture and design through development, deployment, and ongoing operations.
+    metric: Third-Party Risk Assessment · Developer Feedback · Commercial Off-the-Shelf (COTS) · Government Off-the-Shelf (GOTS)
+    summary: Developed and executed a structured COTS/GOTS evaluation process, coordinating security risk assessments, two-week developer pilots, technical feedback, and licensing and cost analyses to identify solutions that met the client's security, operational, and budgetary requirements, resulting in successful deployment across developer laptops and license extensions based on positive user feedback and client satisfaction.
+    problem: The client lacked a clear decision-making framework for determining whether Commercial Off-the-Shelf (COTS) or Government Off-the-Shelf (GOTS) solutions were the most appropriate fit for its operational, security, and business requirements, creating uncertainty around product security, vendor risk, licensing, and long-term costs.
+    approach: My approach was to establish a practical evaluation process for both COTS and GOTS solutions, allowing developers to assess the products before the client committed to a full procurement. For COTS products, I coordinated the purchase of limited-tier licenses to facilitate two-week pilot programs, giving developers hands-on experience with the software in their working environments. For GOTS solutions, I submitted enterprise service requests to coordinate software installation and access on developer laptops. Throughout each evaluation, I gathered direct feedback from developers on functionality, performance, usability, technical limitations, and implementation roadblocks, while maintaining communication with the helpdesk to track installation issues and resolve technical challenges. I used this feedback, alongside third-party security risk assessments and product cost analysis, to provide the client with an evidence-based comparison of each solution's security, operational suitability, licensing requirements, and total cost implications.
+    result: Successfully identified and evaluated software solutions that met the client's technical, security, and budgetary requirements through structured product assessments and developer pilot programs. The selected software was approved for organization-wide deployment and successfully installed across developer laptops, with positive user feedback confirming its functionality and suitability for daily operations. Based on developer satisfaction and demonstrated value, the client elected to extend the software licensing.
     tags:
-      - Risk
-      - Logging
-      - Zero Trust
+      - Third-Party Risk Assessment
+      - Developer Feedback
+      - Commercial Off-the-Shelf (COTS)
+      - Government Off-the-Shelf (GOTS)
 
 faqs:
-  - q: Where are you based?
-    a: Upper Marlboro, Maryland. The practice works with U.S. government and commercial teams, including defense, civilian, healthcare and life sciences, retail, critical infrastructure, and supply chain.
-  - q: What do you sell?
-    a: Consulting across cybersecurity, cloud, AI and machine learning, and software. Security as a Service and ongoing support are the retained options. Training is listed separately and includes AWS, Azure, CompTIA CASP+, and interview coaching.
+  - q: Where are we based?
+    a: Upper Marlboro, Maryland.
+  - q: What do we sell?
+    a: Consulting across cybersecurity, cloud, AI and machine learning, and software. Cloud Commercial Holdings is an AWS Partner for SAP software, healthcare software, and the Well-Architected Partner Program. Authorization work covers FedRAMP Moderate and High, DoD IL2, IL4, IL5, and IL6, FISMA continuous ATO, CMMC 2.0, and GovRAMP. Security as a Service and ongoing support are the retained options. Training is listed separately and includes AWS, Azure, CompTIA CASP+, and interview coaching.
   - q: Is this only a security shop?
-    a: Security is the through-line. Cloud, software, data mapping, and training sit next to it. If the job is a website with no security content, that is still in scope. If the job is a platform we do not practice, we should say so on the first call.
+    a: Cloud, software, data mapping, and training. If the job is a website with no security content, that is still in scope.
   - q: How does an engagement start?
     a: A discovery conversation. Use the contact page to schedule one. You should leave it knowing whether the next step is an assessment, a fixed build, or training.
-  - q: Who does the work?
-    a: Jeff Kessie, founder. He previously led a cloud migration of more than 100 legacy systems at Booz Allen Hamilton and built delivery automation at Amazon Web Services. He holds Department of Defense IAT Level III certifications and a B.S. in Information Technology from George Mason University.
   - q: Where are the courses?
     a: Under Training. Each course lists the duration, the price, and what it prepares you to do.

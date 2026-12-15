@@ -1,7 +1,35 @@
 <script>
   (() => {
     const root = document.querySelector('.cch');
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!root) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const typed = root.querySelector('.cch-type');
+    if (typed && !reduceMotion) {
+      const phrases = (typed.dataset.phrases || '').split('|').map(item => item.trim()).filter(Boolean);
+      if (phrases.length > 1) {
+        let index = 0;
+        const wait = (fn, ms) => window.setTimeout(fn, ms);
+        const write = (phrase, count) => {
+          typed.textContent = phrase.slice(0, count);
+          if (count < phrase.length) wait(() => write(phrase, count + 1), 72);
+          else wait(() => remove(phrase), 2000);
+        };
+        const remove = phrase => {
+          if (!phrase) {
+            index = (index + 1) % phrases.length;
+            wait(() => write(phrases[index], 0), 280);
+            return;
+          }
+          const next = phrase.slice(0, -1);
+          typed.textContent = next;
+          wait(() => remove(next), 40);
+        };
+        wait(() => remove(phrases[0]), 1600);
+      }
+    }
+
+    if (reduceMotion) return;
 
     root.classList.add('cch-motion');
 

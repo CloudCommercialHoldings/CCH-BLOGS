@@ -49,21 +49,23 @@ courses:
 <!-- Gumroad overlay checkout script -->
 <script src="https://gumroad.com/js/gumroad.js"></script>
 
-<div class="text-center mb-5">
-  <h1 class="fw-bold mb-3">Cloud & Cybersecurity & AI Training</h1>
-  <p class="text-muted fs-5">Get hands-on training in AWS, Google Cloud, and Azure while building real-world cloud engineering and cybersecurity skills. We help you curate a career path around your goals, prepare for the demands of enterprise technology careers.</p>
-</div>
+<div class="cloud-content-page training-page">
+  <header class="cloud-content-hero">
+    <p class="cloud-content-eyebrow">Career Advancement</p>
+    <h1>Cloud, security, and AI training.</h1>
+    <p>Build practical skills across AWS, Azure, Google Cloud, cybersecurity, and career development with focused programs designed for real enterprise work.</p>
+  </header>
 
 <div class="row g-4 my-4 max-w-1100">
   {% for course in page.courses %}
-  <div class="col-12 col-md-4">
+  <div class="col-12 col-md-6 col-xl-3">
     <div class="course-card rounded-4 border-0 overflow-hidden h-100 bg-glass text-start" data-id="{{ course.id }}">
       <div class="image-wrapper position-relative" style="height:220px; background-size:cover; background-position:center; background-image: url('{{ site.baseurl }}{{ course.image }}');">
         <span class="price-badge badge bg-primary position-absolute top-0 end-0 m-3 px-3 py-2 fs-6 rounded-pill shadow-sm">{{ course.price }}</span>
       </div>
       <div class="p-4 d-flex flex-column justify-content-between" style="min-height: 180px;">
         <div>
-          <h2 class="h5 fw-bold text-white mb-2">{{ course.title }}</h2>
+          <h2 class="h5 fw-bold mb-2">{{ course.title }}</h2>
           <p class="text-muted small mb-0">{{ course.short_desc }}</p>
         </div>
         <div class="pt-3">
@@ -78,37 +80,82 @@ courses:
 <!-- Custom Glassmorphism Modal for Course Details -->
 <div id="courseModal" class="course-modal-backdrop hidden">
   <div class="course-modal-content rounded-3 p-4 p-md-5">
-    <button class="course-modal-close" id="modalCloseBtn">&times;</button>
+    <button class="course-modal-close" id="modalCloseBtn" aria-label="Close course details">&times;</button>
     <div id="modalBody"></div>
   </div>
+</div>
 </div>
 
 <style>
   .bg-glass {
-    background: var(--card-bg, rgba(30, 41, 59, 0.95));
-    border: 1px solid var(--border-color, rgba(0, 120, 215, 0.15));
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(145deg, rgba(15, 37, 70, 0.9), rgba(5, 17, 38, 0.88));
+    color: #f8fafc;
+    border: 1px solid rgba(125, 211, 252, 0.2) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 255, 255, 0.07);
     transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
     cursor: pointer;
+  }
+
+  .course-card h2,
+  .course-card p {
+    color: #f8fafc;
+  }
+
+  .course-card .text-muted {
+    color: #bdcbe0 !important;
   }
   
   .bg-glass:hover {
     transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 120, 215, 0.25);
-    border-color: rgba(0, 120, 215, 0.4);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.34), 0 0 28px rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.62) !important;
   }
   
   .max-w-1100 {
-    max-width: 1100px;
+    max-width: 1180px;
     margin: 0 auto;
   }
+
+  .training-page .course-card {
+    position: relative;
+  }
+
+  .training-page .course-card::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #38bdf8, #8b5cf6, transparent);
+  }
+
+  .training-page .image-wrapper {
+    background-color: #071426;
+    background-size: cover !important;
+  }
+
+  .training-page .btn-outline-primary {
+    border-color: rgba(125, 211, 252, 0.55);
+    color: #bae6fd;
+  }
+
+  .training-page .btn-outline-primary:hover,
+  .training-page .btn-outline-primary:focus-visible {
+    border-color: #38bdf8;
+    background: #38bdf8;
+    color: #020617;
+  }
   
+  body.course-modal-open {
+    overflow: hidden;
+  }
+
   .course-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.8);
+    background: rgba(2, 6, 23, 0.82);
     backdrop-filter: blur(8px);
-    z-index: 2000;
+    z-index: 4000;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -129,8 +176,9 @@ courses:
     box-shadow: 0 10px 40px rgba(0, 120, 215, 0.25);
     max-width: 650px;
     width: 100%;
-    max-height: 85vh;
+    max-height: min(85vh, calc(100dvh - 3rem));
     overflow-y: auto;
+    overscroll-behavior: contain;
     position: relative;
     transform: translateY(20px) scale(0.95);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -142,12 +190,15 @@ courses:
   }
   
   .course-modal-close {
-    position: absolute;
-    top: 1rem;
-    right: 1.5rem;
-    background: none;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    float: right;
+    margin: -0.25rem -0.25rem 0 1rem;
+    background: #1e293b;
     border: none;
-    color: #94a3b8;
+    border-radius: 999px;
+    color: #e2e8f0;
     font-size: 2rem;
     cursor: pointer;
     line-height: 1;
@@ -159,7 +210,7 @@ courses:
   }
   
   .text-sky {
-    color: rgb(125, 211, 252);
+    color: rgb(125, 211, 252) !important;
   }
   
   .text-light-slate {
@@ -195,6 +246,7 @@ courses:
     const closeBtn = document.getElementById("modalCloseBtn");
     
     if (!modal || !modalBody || !closeBtn) return;
+    document.body.appendChild(modal);
 
     // Load serialized course JSON data
     const coursesData = {{ page.courses | jsonify }};
@@ -237,6 +289,8 @@ courses:
               <span class="text-muted small d-block">Price</span>
               <span class="text-sky fw-bold fs-5">${course.price}</span>
             </div>
+          </div>
+
         <!-- Maintenance Alert Container -->
         <div id="maintenanceNotice" class="alert alert-warning border border-warning border-opacity-50 fade show mt-3 rounded-3 text-start shadow-sm d-none" role="alert">
           <div class="d-flex align-items-center mb-1 fw-bold text-warning">
@@ -259,9 +313,12 @@ courses:
             <i class="fas fa-shopping-cart me-2"></i>Enroll Now — ${course.price}
           </button>
         </div>
+        </div>
       `;
 
       modal.classList.remove("hidden");
+      document.body.classList.add("course-modal-open");
+      modal.querySelector(".course-modal-content").scrollTop = 0;
       document.getElementById("modalCloseActionBtn").addEventListener("click", closeCourseDetails);
 
       const enrollBtn = document.getElementById("enrollBtn");
@@ -277,6 +334,7 @@ courses:
 
     function closeCourseDetails() {
       modal.classList.add("hidden");
+      document.body.classList.remove("course-modal-open");
     }
 
     // Modal close events

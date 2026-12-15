@@ -24,6 +24,12 @@
   {% endfor %}
 </ul>
 
+{% include cch/examples.html examples=capability.examples %}
+
+{% if practice.id == 'cloud' %}
+  {% include cch/partners.html %}
+{% endif %}
+
 <h2 class="cch-sub">Also in {{ practice.title }}</h2>
 <ul class="cch-links">
   {% for cap in practice.capabilities %}

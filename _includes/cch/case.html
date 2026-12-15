@@ -12,13 +12,19 @@
   <p>{{ item.summary }}</p>
 </header>
 
-<section class="cch-case">
-  <h2>Problem</h2>
-  <p>{{ item.problem }}</p>
-  <h2>Approach</h2>
-  <p>{{ item.approach }}</p>
-  <h2>Result</h2>
-  <p>{{ item.result }}</p>
+<section class="cch-case" aria-label="Engagement">
+  <article>
+    <h2>Problem</h2>
+    <p>{{ item.problem }}</p>
+  </article>
+  <article>
+    <h2>Technical Approach</h2>
+    <p>{{ item.approach }}</p>
+  </article>
+  <article>
+    <h2>Results</h2>
+    <p>{{ item.result }}</p>
+  </article>
 </section>
 
 <ul class="cch-tags">
@@ -27,5 +33,5 @@
   {% endfor %}
 </ul>
 
-<p><a href="{{ '/case-studies/' | relative_url }}">All case studies</a></p>
+<p><a href="{{ '/case-studies/' | relative_url }}">All Case Studies</a></p>
 {% include cch/cta.html %}

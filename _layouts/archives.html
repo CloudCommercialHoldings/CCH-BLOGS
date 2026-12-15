@@ -8,28 +8,47 @@ layout: page
 {% assign df_strftime_m = site.data.locales[lang].df.archives.strftime | default: '/ %m' %}
 {% assign df_dayjs_m = site.data.locales[lang].df.archives.dayjs | default: '/ MM' %}
 
-<div id="archives" class="pl-xl-3">
+<div id="archives" class="blog-index cloud-content-page">
+  <header class="cloud-content-hero blog-index-hero">
+    <p class="cloud-content-eyebrow">Insights</p>
+    <h1>Useful thinking, clearly organized.</h1>
+    <p>Practical guidance on cloud architecture, cybersecurity, artificial intelligence, software engineering, and the systems connecting them.</p>
+  </header>
+
   {% for post in site.posts %}
     {% assign cur_year = post.date | date: '%Y' %}
 
     {% if cur_year != last_year %}
-      {% unless forloop.first %}</ul>{% endunless %}
+      {% unless forloop.first %}</div></section>{% endunless %}
 
-      <time class="year lead d-block">{{ cur_year }}</time>
-      {{ '<ul class="list-unstyled">' }}
+      <section class="blog-year" aria-labelledby="blog-year-{{ cur_year }}">
+        <div class="blog-year-heading">
+          <h2 id="blog-year-{{ cur_year }}">{{ cur_year }}</h2>
+          <span aria-hidden="true"></span>
+        </div>
+        <div class="blog-card-grid">
 
       {% assign last_year = cur_year %}
     {% endif %}
 
-    <li>
+    <article class="blog-card">
       {% assign ts = post.date | date: '%s' %}
-      <span class="date day" data-ts="{{ ts }}" data-df="DD">{{ post.date | date: '%d' }}</span>
-      <span class="date month small text-muted ms-1" data-ts="{{ ts }}" data-df="{{ df_dayjs_m }}">
-        {{ post.date | date: df_strftime_m }}
-      </span>
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-    </li>
+      <time class="blog-card-date" datetime="{{ post.date | date_to_xmlschema }}" data-ts="{{ ts }}">
+        {{ post.date | date: '%B %-d, %Y' }}
+      </time>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      {% assign post_summary = post.description | default: post.excerpt | default: post.content | strip_html | normalize_whitespace %}
+      <p>{{ post_summary | truncate: 185 }}</p>
+      <div class="blog-card-footer">
+        {% if post.categories.size > 0 %}
+          <span>{{ post.categories | first }}</span>
+        {% else %}
+          <span>Cloud Insights</span>
+        {% endif %}
+        <a href="{{ post.url | relative_url }}" aria-label="Read {{ post.title | escape }}">Read article <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </article>
 
-    {% if forloop.last %}</ul>{% endif %}
+    {% if forloop.last %}</div></section>{% endif %}
   {% endfor %}
 </div>

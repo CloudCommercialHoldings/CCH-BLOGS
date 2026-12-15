@@ -5,82 +5,110 @@ layout: compress
 <!doctype html>
 
 {% include origin-type.html %}
-
 {% include lang.html %}
 
-{% if site.theme_mode %}
-  {% capture prefer_mode %}data-mode="{{ site.theme_mode }}"{% endcapture %}
-{% endif %}
-
-<!-- `site.alt_lang` can specify a language different from the UI -->
-<html lang="{{ page.lang | default: site.alt_lang | default: site.lang }}" {{ prefer_mode }}>
+<html lang="{{ page.lang | default: site.alt_lang | default: site.lang }}">
   {% include head.html %}
 
-  <body>
-    {% include sidebar.html lang=lang %}
+  {% assign here = page.url | default: '/' %}
+  {% if here == '/index.html' %}{% assign here = '/' %}{% endif %}
+  {% assign marketing_views = 'solutions,services,service,hub,leaf,industries,cases,case' | split: ',' %}
+  {% assign content_dark = false %}
+  {% if here == '/Courses/' or here == '/about/' or here == '/archives/' or here == '/inquiries/' or page.layout == 'post' %}
+    {% assign content_dark = true %}
+  {% endif %}
+  <body class="site{% if here == '/' %} site-home-dark{% endif %}{% if marketing_views contains page.view or page.view == 'faqs' or content_dark %} site-marketing-dark{% endif %}{% if content_dark %} site-content-dark{% endif %}">
+    <div class="cursor-field" aria-hidden="true"></div>
 
-    <div id="main-wrapper" class="d-flex justify-content-center">
-      <div class="container d-flex flex-column px-xxl-5">
-        {% include topbar.html lang=lang %}
-
-        <div class="row flex-grow-1">
-          <main aria-label="Main Content" class="col-12 col-lg-11 col-xl-9 px-md-4">
-            {% if layout.refactor or layout.layout == 'default' %}
-              {% include refactor-content.html content=content lang=lang %}
-            {% else %}
-              {{ content }}
+    <header class="site-header">
+      <div class="site-wrap site-header-bar">
+        <a class="site-brand" href="{{ '/' | relative_url }}">
+          <img src="{{ site.avatar | relative_url }}" alt="" width="36" height="36">
+          <span>
+            <strong>Cloud Commercial Holdings</strong>
+            <small>Security as a Service</small>
+          </span>
+        </a>
+        
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        
+        <nav id="site-nav" class="site-nav" aria-label="Primary">
+          {% for item in site.data.cch.nav %}
+            {% if item.title != 'Contact' %}
+              {% assign active = false %}
+              {% if item.url == '/' %}
+                {% if here == '/' %}{% assign active = true %}{% endif %}
+              {% else %}
+                {% assign n = item.url | size %}
+                {% assign pre = here | slice: 0, n %}
+                {% if pre == item.url %}{% assign active = true %}{% endif %}
+              {% endif %}
+              <a href="{{ item.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ item.title }}</a>
             {% endif %}
-          </main>
+          {% endfor %}
+          <a href="{{ '/inquiries/' | relative_url }}" class="mobile-only-contact">Contact</a>
+        </nav>
 
-          <!-- panel -->
-          <aside aria-label="Panel" id="panel-wrapper" class="col-xl-3 ps-2 text-muted">
-            <div class="access">
-              {% include_cached update-list.html lang=lang %}
-              {% include_cached trending-tags.html lang=lang %}
-            </div>
-
-            {% for _include in layout.panel_includes %}
-              {% assign _include_path = _include | append: '.html' %}
-              {% include {{ _include_path }} lang=lang %}
-            {% endfor %}
-          </aside>
+        <div class="site-header-actions">
+          <a class="site-header-btn" href="{{ '/inquiries/' | relative_url }}">Get in Touch <i class="fas fa-arrow-right"></i></a>
         </div>
-
-        <div class="row">
-          <!-- tail -->
-          <div id="tail-wrapper" class="col-12 col-lg-11 col-xl-9 px-md-4">
-            {% for _include in layout.tail_includes %}
-              {% assign _include_path = _include | append: '.html' %}
-              {% include {{ _include_path }} lang=lang %}
-            {% endfor %}
-
-            {% include_cached footer.html lang=lang %}
-          </div>
-        </div>
-
-        {% include_cached search-results.html lang=lang %}
       </div>
+    </header>
 
-      <aside aria-label="Scroll to Top">
-        <button id="back-to-top" type="button" class="btn btn-lg btn-box-shadow">
-          <i class="fas fa-angle-up"></i>
-        </button>
-      </aside>
-    </div>
+    <main class="site-main" aria-label="Main Content">
+      <div class="site-wrap">
+        {% if here == '/' %}
+          {{ content }}
+        {% elsif layout.refactor or layout.layout == 'default' %}
+          {% include refactor-content.html content=content lang=lang %}
+        {% else %}
+          {{ content }}
+        {% endif %}
 
-    <div id="mask" class="d-none position-fixed w-100 h-100 z-1"></div>
+        {% for _include in layout.tail_includes %}
+          {% assign _include_path = _include | append: '.html' %}
+          {% include {{ _include_path }} lang=lang %}
+        {% endfor %}
+      </div>
+    </main>
 
-    {% if site.pwa.enabled %}
-      {% include_cached notification.html lang=lang %}
-    {% endif %}
-
-    <!-- Embedded scripts -->
+    {% include footer.html lang=lang %}
 
     {% for _include in layout.script_includes %}
       {% assign _include_path = _include | append: '.html' %}
       {% include {{ _include_path }} %}
     {% endfor %}
 
-    {% include_cached search-loader.html lang=lang %}
+    <script>
+      (() => {
+        const button = document.querySelector('.nav-toggle');
+        const nav = document.querySelector('.site-nav');
+        if (button && nav) {
+          button.addEventListener('click', () => {
+            const open = nav.classList.toggle('is-open');
+            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+
+        const field = document.querySelector('.cursor-field');
+        if (!field || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let x = window.innerWidth * 0.5;
+        let y = window.innerHeight * 0.25;
+        let tx = x;
+        let ty = y;
+        window.addEventListener('pointermove', event => {
+          tx = event.clientX;
+          ty = event.clientY;
+        }, { passive: true });
+        const tick = () => {
+          x += (tx - x) * 0.08;
+          y += (ty - y) * 0.08;
+          field.style.setProperty('--mx', `${x}px`);
+          field.style.setProperty('--my', `${y}px`);
+          requestAnimationFrame(tick);
+        };
+        tick();
+      })();
+    </script>
   </body>
 </html>

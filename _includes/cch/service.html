@@ -17,4 +17,10 @@
   {% endfor %}
 </ul>
 
+{% include cch/examples.html examples=service.examples %}
+
+{% if service.id == 'cloud' %}
+  {% include cch/partners.html %}
+{% endif %}
+
 {% include cch/cta.html %}
